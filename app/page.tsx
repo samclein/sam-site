@@ -243,7 +243,7 @@ export default function Home() {
               <strong>61+ websites</strong> use our testing tools.
             </p>
             <p>
-              We run about <strong>680,000 browser tests</strong> a month.
+              We run about <strong>1 million browser tests</strong> a month.
             </p>
           </div>
         </div>
