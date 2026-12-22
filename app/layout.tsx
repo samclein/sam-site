@@ -1,11 +1,20 @@
+import type { Metadata } from "next";
+import { IBM_Plex_Sans } from "next/font/google";
 import "./globals.css";
 
-import type { Metadata } from "next";
-import { lato } from "./ui/fonts";
+// The retro preview loaded a local copy of IBM Plex Sans (./fonts/ibm-plex-sans.woff2),
+// which couldn't be recovered. Google Fonts serves the same family.
+const plex = IBM_Plex_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "optional",
+  variable: "--font-plex",
+});
 
 export const metadata: Metadata = {
-  title: "Sam's personal site",
-  description: "A personal website for Sam",
+  title: { default: "Sam Clein", template: "%s | Sam Clein" },
+  description:
+    "Sam Clein leads a web developer experience team at Bloomberg in New York.",
 };
 
 export default function RootLayout({
@@ -14,8 +23,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
-      <body className={`${lato.className} antialiased`}>{children}</body>
+    <html lang="en" className={plex.variable}>
+      <body>{children}</body>
     </html>
   );
 }
