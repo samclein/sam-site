@@ -17,7 +17,7 @@ const emblems = [
   "County Limerick flag",
 ];
 
-const teamSize = 5;
+const teamSize = 6;
 
 const workflow = [
   {
