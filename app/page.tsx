@@ -102,13 +102,25 @@ const projectBoards: {
   },
 ];
 
-const interests = [
-  { id: "skiing", label: "Skiing" },
-  { id: "hiking", label: "Hiking" },
-  { id: "cycling", label: "Cycling" },
-  { id: "racing", label: "Formula 1" },
-  { id: "rugby", label: "Rugby" },
+const skillBranches = [
+  {
+    label: "Outdoors",
+    skills: [
+      { id: "skiing", label: "Skiing" },
+      { id: "hiking", label: "Hiking" },
+      { id: "cycling", label: "Cycling" },
+    ],
+  },
+  {
+    label: "Sport",
+    skills: [
+      { id: "racing", label: "Formula 1" },
+      { id: "rugby", label: "Rugby" },
+    ],
+  },
 ];
+
+const skillCount = skillBranches.reduce((n, b) => n + b.skills.length, 0);
 
 function PlatformPlayer() {
   return (
@@ -310,18 +322,55 @@ export default function Home() {
         </div>
         <div className="trail">
           <h2>Off the clock</h2>
-          <ol className="interest-list" role="list">
-            {interests.map(({ id, label }) => (
-              <li key={label} data-interest={id}>
-                <span
-                  className="interest-icon"
-                  data-icon={id}
-                  aria-hidden="true"
-                />
-                {label}
-              </li>
-            ))}
-          </ol>
+          <div
+            className="skill-tree"
+            data-unlocked={`${skillCount}/${skillCount}`}
+          >
+            <p className="skill-root">
+              <span className="skill-star" aria-hidden="true" />
+              Free time
+            </p>
+            <ul className="skill-branches" role="list">
+              {skillBranches.map((branch, b) => (
+                <li
+                  key={branch.label}
+                  className="skill-branch"
+                  style={
+                    {
+                      "--count": branch.skills.length,
+                      "--branch": b,
+                    } as React.CSSProperties
+                  }
+                >
+                  <span className="branch-node">{branch.label}</span>
+                  <ul className="skill-nodes" role="list">
+                    {branch.skills.map(({ id, label }, i) => (
+                      <li
+                        key={id}
+                        className="skill-node"
+                        data-interest={id}
+                        style={
+                          {
+                            "--step":
+                              skillBranches
+                                .slice(0, b)
+                                .reduce((n, x) => n + x.skills.length, 0) + i,
+                          } as React.CSSProperties
+                        }
+                      >
+                        <span
+                          className="interest-icon"
+                          data-icon={id}
+                          aria-hidden="true"
+                        />
+                        {label}
+                      </li>
+                    ))}
+                  </ul>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
 
