@@ -11,10 +11,27 @@ const plex = IBM_Plex_Sans({
   variable: "--font-plex",
 });
 
+const description =
+  "Sam Clein leads a web developer experience team at Bloomberg in New York.";
+
 export const metadata: Metadata = {
+  metadataBase: new URL("https://clein.me"),
   title: { default: "Sam Clein", template: "%s | Sam Clein" },
-  description:
-    "Sam Clein leads a web developer experience team at Bloomberg in New York.",
+  description,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: "Sam Clein",
+    title: "Sam Clein",
+    description,
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Sam Clein",
+    description,
+  },
 };
 
 export default function RootLayout({
