@@ -524,12 +524,6 @@ a:focus-visible {
   line-height: 1.4;
   overflow-wrap: anywhere;
 }
-.project-board > .project-tools {
-  margin: 0;
-  padding: 0.45rem clamp(0.65rem, 2vw, 1rem);
-  -webkit-border-before: 1px solid #ae829955;
-  border-block-start: 1px solid #ae829955;
-}
 .project-icon {
   display: block;
   width: clamp(1.62rem, 6.7vw, 2.15rem);

@@ -43,7 +43,6 @@ const projectBoards: {
   id: string;
   title: string;
   projects: Project[];
-  alsoUsed: string;
 }[] = [
   {
     id: "data-license",
@@ -69,7 +68,6 @@ const projectBoards: {
         title: "Introduced Module Federation to split a monolithic frontend",
       },
     ],
-    alsoUsed: "TypeScript",
   },
   {
     id: "web-devx",
@@ -101,7 +99,6 @@ const projectBoards: {
         tools: "React · Node.js · Cookiecutter · PostgreSQL",
       },
     ],
-    alsoUsed: "Go",
   },
 ];
 
@@ -278,9 +275,6 @@ export default function Home() {
                     </li>
                   ))}
                 </ul>
-                <small className="project-tools">
-                  Also used {board.alsoUsed}
-                </small>
               </section>
             ))}
           </div>
@@ -356,7 +350,6 @@ export default function Home() {
         </footer>
       </section>
 
-      {/* eslint-disable-next-line @next/next/no-sync-scripts */}
       <script src="/world/scroll.js" defer />
     </main>
   );
